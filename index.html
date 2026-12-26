@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Happy Birthday Amma! ❤️</title>
-    <!-- Tailwind CSS for responsive layout & utilities -->
+   
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Tone.js for soft, sweet celebratory melody without external files -->
+   
     <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;900&family=Poppins:wght@500;600;800;900&display=swap" rel="stylesheet">
     
@@ -31,7 +31,7 @@
             user-select: none;
         }
 
-        /* Main Glassmorphic Gift Card */
+     
         .container-card { 
             background: rgba(255, 255, 255, 0.96); 
             backdrop-filter: blur(12px);
@@ -43,7 +43,6 @@
             transition: transform 0.3s ease;
         }
 
-        /* Gradient Title Text */
         .love-text {
             font-weight: 900;
             background: linear-gradient(to right, #e11d48, #db2777, #d97706, #e11d48);
@@ -58,7 +57,7 @@
             to { background-position: 200% center; }
         }
 
-        /* Photo Frame Styling with gentle glow */
+        
         .photo-frame {
             position: relative;
             width: 165px;
@@ -75,7 +74,7 @@
             transform: scale(1.04);
         }
 
-        /* Gentle Heart Pulse */
+       
         .heart-pulse {
             display: inline-block;
             animation: pulseHeart 1.8s infinite ease-in-out;
@@ -86,7 +85,7 @@
             50% { transform: scale(1.15); }
         }
 
-        /* Main Action Button */
+      
         .btn-main { 
             background: linear-gradient(45deg, #e11d48, #ec4899);
             color: white; 
@@ -107,7 +106,7 @@
             transform: scale(0.96);
         }
 
-        /* Floating Emojis / Petals */
+        
         .emoji {
             position: fixed;
             bottom: -60px;
@@ -124,7 +123,7 @@
             100% { transform: translateY(-115vh) rotate(360deg) scale(1.2); opacity: 0; }
         }
 
-        /* Special Wish Popup Card */
+       
         .wish-modal-backdrop {
             background: rgba(0, 0, 0, 0.55);
             backdrop-filter: blur(5px);
@@ -151,41 +150,39 @@
 </head>
 <body class="p-4 py-8">
 
-    <!-- Main Interactive Birthday Gift Card -->
     <div class="container-card w-full max-w-md p-6 sm:p-8 text-center">
         
-        <!-- Top Greeting Badge -->
+     
         <div class="inline-flex items-center gap-1.5 bg-rose-100 text-rose-600 px-4 py-1 rounded-full text-xs sm:text-sm font-bold mb-4 shadow-sm">
             <span>ආදරණීය තෑග්ගක්</span>
             <span class="heart-pulse">❤️</span>
         </div>
 
-        <!-- Amma's Photo Display Frame (Loads amma.jpg from GitHub repo) -->
+        
         <div class="mb-4">
             <div class="photo-frame" title="ආදරණීය අම්මා ❤️">
                 <div class="w-full h-full rounded-full overflow-hidden bg-rose-50 flex items-center justify-center relative border-2 border-white">
                     <img id="amma-photo" src="amma.jpg" alt="Amma's Photo" class="w-full h-full object-cover" onerror="handleImageError(this)">
                     <div id="photo-placeholder" class="hidden flex flex-col items-center justify-center text-rose-400 p-2">
                         <span class="text-5xl mb-1">👩‍👧‍👦</span>
-                        <span class="text-[11px] font-bold leading-tight text-rose-500">GitHub එකේදී<br>amma.jpg පෙනෙයි</span>
+                        
                     </div>
                 </div>
             </div>
         </div>
         
-        <!-- Title -->
+        
         <h1 class="love-text text-3xl sm:text-4xl tracking-tight mb-1">Happy Birthday</h1>
         <h2 class="text-2xl sm:text-3xl font-black text-rose-600 mb-3 flex items-center justify-center gap-2">
             <span>Amma!</span>
             <span class="text-2xl">🎂💐</span>
         </h2>
 
-        <!-- Sweet Subtext -->
         <p class="text-gray-600 font-semibold text-sm sm:text-base mb-6 leading-relaxed px-2">
             මගේ ජීවිතයේ ලස්සනම සහ ආදරණීයම ආලෝකය වන ඔබට සුබම සුබ උපන්දිනයක් වේවා!
         </p>
         
-        <!-- Step 1: Open Gift Button -->
+        
         <div id="step-1">
             <button class="btn-main px-8 py-4 text-base sm:text-lg w-full flex items-center justify-center gap-2" onclick="openGift()">
                 <span>අම්මාට ආදරණීය සුබපැතුම</span>
@@ -193,7 +190,7 @@
             </button>
         </div>
 
-        <!-- Step 2: Interactive Blessing Buttons -->
+       
         <div id="step-2" class="hidden mt-2 animate-fade-in">
             <p class="font-bold text-gray-700 text-xs sm:text-sm mb-3">
                 පහත බොත්තම් ක්ලික් කරලා ආදරණීය පැතුම් බලන්න:
@@ -211,7 +208,7 @@
             </button>
         </div>
 
-        <!-- Footer inside card -->
+      
         <div class="mt-6 pt-4 border-t border-rose-100 flex items-center justify-center text-xs font-bold text-rose-400">
             <button onclick="resetGift()" class="hover:text-rose-600 transition cursor-pointer">
                 ↺ මුලට යන්න
@@ -219,13 +216,13 @@
         </div>
     </div>
 
-    <!-- Beautiful Wish Modal (Shows when a button is clicked) -->
+   
     <div id="wish-modal" class="hidden fixed inset-0 wish-modal-backdrop z-50 flex items-center justify-center p-4" onclick="closeWishModal(event)">
         <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-sm w-full text-center shadow-2xl border-4 border-rose-400 animate-pop relative" onclick="event.stopPropagation()">
             <div id="wish-icon" class="text-5xl mb-3">💐</div>
             <h3 id="wish-title" class="text-xl font-black text-rose-600 mb-3">ආදරණීය අම්මාට...</h3>
             <p id="wish-text" class="text-gray-700 font-semibold text-sm sm:text-base leading-relaxed mb-6">
-                <!-- Dynamic wish appears here -->
+              
             </p>
             <button onclick="closeWishModal()" class="btn-main px-8 py-2.5 text-sm font-bold">
                 හරි, ගොඩක් ස්තූතියි! ❤️
@@ -233,13 +230,13 @@
         </div>
     </div>
 
-    <!-- Bottom Signature -->
+   
     <div class="mt-6 text-xs sm:text-sm font-bold text-rose-700/80 tracking-wide text-center z-20">
-        Made with endless love for Amma ❤️
+        Made with Sudu Mahaththaya for Amma ❤️
     </div>
 
     <script>
-        // --- Smart Image Fallback for GitHub (checks .jpg, .JPG, .jpeg, .png) ---
+      
         const imgAlternatives = ['amma.JPG', 'amma.jpeg', 'amma.JPEG', 'amma.png', 'amma.PNG'];
         let imgAttempt = 0;
 
@@ -253,7 +250,7 @@
             }
         }
 
-        // --- Sound Effects using Tone.js ---
+       
         function ensureAudio() {
             if (typeof Tone !== 'undefined' && Tone.context.state !== 'running') {
                 Tone.start();
@@ -269,7 +266,7 @@
                 }).toDestination();
 
                 const now = Tone.now();
-                // Simple sweet Happy Birthday melody notes
+            
                 const notes = [
                     { note: "C4", time: 0.0, dur: "8n" },
                     { note: "C4", time: 0.25, dur: "8n" },
@@ -307,7 +304,7 @@
             }
         }
 
-        // --- UI Flow ---
+        
         function openGift() {
             playBirthdaySong();
             document.getElementById('step-1').classList.add('hidden');
@@ -322,7 +319,7 @@
             closeWishModal();
         }
 
-        // --- Emoji Celebration Particles ---
+    
         function spawnCelebrationEmojis(emojiList) {
             for (let i = 0; i < 28; i++) {
                 setTimeout(() => {
@@ -338,7 +335,7 @@
             }
         }
 
-        // --- Heartfelt Wishes & Blessings for Amma ---
+      
         const loveWishes = [
             "අම්මේ, ඔයා මගේ ජීවිතේට දුන්න ආදරය සහ රැකවරණය වචන වලින් කියලා නිම කරන්න බෑ. මම හැමදාම ඔයාට ගොඩක් ආදරෙයි! ❤️",
             "ලෝකේ ඉන්න හොඳම අම්මා ඔයා! ඔයාගේ හිනාව තමයි මගේ ලොකුම සතුට. සුබම සුබ උපන්දිනයක් අම්මේ! 💐",
